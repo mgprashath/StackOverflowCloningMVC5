@@ -1,0 +1,58 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\PrashathProj\\StackOverflow\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{8CAC8931-FEBA-42AC-B048-3DE39F34BF86}|StackOverflow\\StackOverflow.csproj|d:\\prashathproj\\stackoverflow\\stackoverflow\\views\\question\\viewdetails.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8CAC8931-FEBA-42AC-B048-3DE39F34BF86}|StackOverflow\\StackOverflow.csproj|solutionrelative:stackoverflow\\views\\question\\viewdetails.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CAC8931-FEBA-42AC-B048-3DE39F34BF86}|StackOverflow\\StackOverflow.csproj|D:\\PrashathProj\\StackOverflow\\stackoverflow\\controllers\\questioncontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CAC8931-FEBA-42AC-B048-3DE39F34BF86}|StackOverflow\\StackOverflow.csproj|solutionrelative:stackoverflow\\controllers\\questioncontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{75188d03-9892-4ae2-abf1-207126247ce5}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "ViewDetails.cshtml",
+              "DocumentMoniker": "D:\\PrashathProj\\StackOverflow\\StackOverflow\\Views\\Question\\ViewDetails.cshtml",
+              "RelativeDocumentMoniker": "StackOverflow\\Views\\Question\\ViewDetails.cshtml",
+              "ToolTip": "D:\\PrashathProj\\StackOverflow\\StackOverflow\\Views\\Question\\ViewDetails.cshtml",
+              "RelativeToolTip": "StackOverflow\\Views\\Question\\ViewDetails.cshtml",
+              "ViewState": "AgIAAD4AAAAAAAAAAAAiwE4AAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-18T06:39:29.507Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "QuestionController.cs",
+              "DocumentMoniker": "D:\\PrashathProj\\StackOverflow\\StackOverflow\\Controllers\\QuestionController.cs",
+              "RelativeDocumentMoniker": "StackOverflow\\Controllers\\QuestionController.cs",
+              "ToolTip": "D:\\PrashathProj\\StackOverflow\\StackOverflow\\Controllers\\QuestionController.cs",
+              "RelativeToolTip": "StackOverflow\\Controllers\\QuestionController.cs",
+              "ViewState": "AgIAAGMAAAAAAAAAAAAmwIIAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-26T05:33:59.338Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

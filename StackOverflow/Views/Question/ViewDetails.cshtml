@@ -1,0 +1,195 @@
+﻿@model StackOverflow.ApplicationLayer.ViewModels.QuestionViewModel
+@{
+    ViewBag.Title = "Question Details";
+}
+
+<div class="row mb-3">
+    <div class="col-12">
+        <h4 class="fw-bold">Question:</h4>
+        <h4 class="fw-semibold"> @Model.QuestionName</h4>
+        <div class="text-muted small">
+
+            asked on @Model.QuestionDateAndTime.ToString("dd MMM yyyy hh:mm tt")
+            @if (Model.User != null)
+            {
+                if (Session["CurrentUserID"]?.ToString() == Model.UserID.ToString())
+                {
+                    <span class="fw-semibold">By You </span>
+                }
+                else
+                {
+                    @:by <span class="fw-semibold">@Model.User.Name</span>
+                }
+            }
+        </div>
+    </div>
+</div>
+
+<br />
+<div class="row mb-4">
+
+    <div class="col-md-2 col-sm-3 text-center mb-3 mb-md-0">
+        <div class="border rounded-3 py-2 mb-2">
+            <div class="fw-bold fs-5">@Model.VotesCount</div>
+            <div class="text-muted small">votes</div>
+        </div>
+        <div class="border rounded-3 py-2 mb-2">
+            <div class="fw-bold fs-5">@Model.AnswersCount</div>
+            <div class="text-muted small">answers</div>
+        </div>
+        <div class="border rounded-3 py-2">
+            <div class="fw-bold fs-5">@Model.ViewsCount</div>
+            <div class="text-muted small">views</div>
+        </div>
+    </div>
+
+    <div class="col-md-10 col-sm-9">
+        <label class="form-label fw-semibold">Question description</label>
+        <div class="question-box mb-3">
+            @Html.Raw(Model.QuestionDescription.Replace("\n", "<br />"))
+        </div>
+
+        @if (Model.Category != null || !string.IsNullOrEmpty(Model.CategoryID.ToString()))
+        {
+            <span class="badge rounded-pill bg-secondary">
+                @(Model.Category != null ? Model.Category.CategoryName : "Category ")
+            </span>
+        }
+    </div>
+</div>
+
+<hr />
+
+<!-- Answers section -->
+<div class="row mb-3">
+    <div class="col-12 d-flex align-items-center">
+        <h4 class="mb-0">
+            @Model.AnswersCount @((Model.AnswersCount == 1) ? "Answer" : "Answers")
+        </h4>
+    </div>
+</div>
+
+@if (Model.Answers != null && Model.Answers.Any())
+{
+   
+    foreach (var answer in Model.Answers)
+    {
+        <div class="row mb-3">
+            <div class="col-12">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body">
+                        <p class="card-text">
+                            @answer.AnswerText
+                        </p>
+                        <br />
+                        <div class="d-flex justify-content-between align-items-center mt-2 small text-muted">
+                            <div>
+                                @using (Html.BeginForm("UpdateVote", "Question", FormMethod.Post))
+                                {
+                                    @Html.AntiForgeryToken()
+                                    if (Session["CurrentUserID"] != null)
+                                    {
+                                        <a class="btn btn-link p-0">
+                                            <i class="bi bi-hand-thumbs-up-fill fs-5"></i>
+                                        </a>
+                                        <a class="btn btn-link p-0">
+                                            <i class="bi bi-hand-thumbs-down-fill fs-5"></i>
+                                        </a>
+                                    }
+                                    else
+                                    {
+                                        <a class="btn btn-link p-0 disabled">
+                                            <i class="bi bi-hand-thumbs-up-fill fs-5"></i>
+                                        </a>
+                                        <a class="btn btn-link p-0 disabled">
+                                            <i class="bi bi-hand-thumbs-down-fill fs-5"></i>
+                                        </a>
+                                    }
+                                }
+                                <span class="me-3">
+                                    <span class="fw-semibold">&nbsp;&nbsp;&nbsp;@answer.VotesCount</span> votes
+                                </span>
+                            </div>
+
+                            <div class="text-end">
+                                @if (answer.User != null)
+                                {
+                                    if (Session["CurrentUserID"]?.ToString() == answer.UserID.ToString())
+                                    {
+                                        <span class="fw-semibold">By You </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="fw-semibold">@answer.User.Name</span>
+                                    }
+                                }
+                                @if (answer.AnswerDateAndTime != null)
+                                {
+                                    @: &nbsp;answered on @answer.AnswerDateAndTime.ToString("dd MMM yyyy hh:mm tt")
+                                }
+                                @if (answer.User != null)
+                                {
+                                    if (Session["CurrentUserID"]?.ToString() == answer.UserID.ToString())
+                                    {
+                                        using (Html.BeginForm("EditAnswer", "Question", FormMethod.Post))
+                                        {
+                                            @Html.AntiForgeryToken()
+                                            @Html.Hidden("QuestionID", answer.QuestionID)
+                                            @Html.Hidden("QuestionName", Model.QuestionName)
+                                            @Html.Hidden("QuestionDescription", Model.QuestionDescription)
+                                            @Html.Hidden("QuestionDateAndTime", Model.QuestionDateAndTime)
+                                            @Html.Hidden("AnswerID", answer.AnswerID)
+                                            @Html.Hidden("AnswerText", answer.AnswerText)
+                                            @Html.Hidden("QUserId", Model.UserID)
+                                            @Html.Hidden("QUser", Model.User?.Name)
+                                            @Html.Hidden("CategoryName", Model.Category?.CategoryName)
+                                            <input type="submit" value="Edit" class="btn btn-primary btn-sm" />
+                                        }
+                                    }
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+}
+else
+{
+    <div class="alert alert-info">
+        No answers have been posted yet. Be the first to answer!
+    </div>
+}
+
+@if (Session["CurrentUserID"] != null)
+{
+    <hr class="my-4" />
+
+    <h4 class="mb-3">Your Answer</h4>
+    using (Html.BeginForm("PostAnswer", "Question", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(model => model.QuestionID)
+        @Html.HiddenFor(model => model.QuestionName)
+        @Html.HiddenFor(model => model.QuestionDescription)
+        @Html.HiddenFor(model => model.QuestionDateAndTime)
+
+        <div class="form-group">
+            @Html.TextArea("AnswerText", null, new
+           {
+               @class = "form-control",
+               rows = "8",
+               placeholder = "Enter your answer here..."
+           })
+        </div>
+        <div class="mt-4">
+            <button type="submit" class="btn btn-primary">Post Your Answer</button>
+
+            <a href="@Url.Action("Index", "Home")" class="btn btn-outline">
+                &laquo; Back to questions
+            </a>
+        </div>
+    }
+}
+<br />

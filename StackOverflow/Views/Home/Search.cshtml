@@ -1,0 +1,43 @@
+﻿@model List<StackOverflow.ApplicationLayer.ViewModels.QuestionViewModel>
+@{
+    ViewBag.Title = "Search Result";
+}
+
+<div class="container border-start">
+    @if (Session["CurrentUserName"] != null)
+    {
+        <br />
+        <a href="/Question/PostQuestion" class="btn btn-primary">Add Question</a>
+    }
+    @foreach (var item in Model)
+    {
+        Html.RenderPartial("_Question", item);
+    }
+    @{
+        int pageCount = ViewBag.pageCount;
+        int pageNum = ViewBag.pageId;
+    }
+
+    <div class="row">
+        <div class="col-sm-10">
+            <nav aria-label="...">
+                <ul class="pagination pagination-sm">
+                    <li class="page-item @(pageNum==1?"disabled":"")">
+                        <a class="page-link" href="/Question/Index?pageNum=@(pageNum-1)" tabindex="-1">Previous</a>
+                    </li>
+                    @for (int i = 1; i < pageCount; i++)
+                    {
+                        <li class="page-item @(pageNum == i ? "active" : "")">
+                            <a class="page-link" href="/Question/Index?pageNum=@i">
+                                @i
+                            </a>
+                        </li>
+                    }
+                    <li class="page-item @(pageNum+1==pageCount?"disabled":"")">
+                        <a class="page-link" href="/Question/Index?pageNum=@(pageNum+1)">Next</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</div>

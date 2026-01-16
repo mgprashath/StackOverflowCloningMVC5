@@ -1,0 +1,32 @@
+﻿@model List<StackOverflow.ApplicationLayer.ViewModels.CategoryViewModel>
+@{
+    ViewBag.Title = "Category";
+}
+
+<div class="container">
+    <div class="row">
+        <div class="form-group col-sm-12">
+            <br />
+            <div>@Html.ActionLink("Create New","Create","Category",new {@class="btn btn-primary"})</div>
+            <br />
+            <table class="table">
+                <tr>
+                    <th>Category ID</th>
+                    <th>Category Name</th>
+                    <th></th>
+                </tr>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@Html.Label(item.CategoryID.ToString())</td>
+                        <td>@Html.Label(item.CategoryName)</td>
+                        <td>
+                            @Html.ActionLink("Edit", "Edit", new { item.CategoryID })
+                            @Html.ActionLink("Delete", "Delete", new { item.CategoryID })
+                        </td>
+                    </tr>
+                }
+            </table>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,57 @@
+﻿@model List<StackOverflow.ApplicationLayer.ViewModels.QuestionViewModel>
+@{
+    ViewBag.Title = "Home Page";
+}
+
+<div class="container border-start">
+    @if (Session["CurrentUserName"] != null)
+    {
+        <br />
+        <a href="/Question/PostQuestion" class="btn btn-primary">Add Question</a>
+    }
+    @foreach (var item in Model)
+    {
+        Html.RenderPartial("_Question", item);
+    }
+    @{
+        int pageCount = ViewBag.pageCount;
+        int pageNum = ViewBag.pageId;
+        int pageSize = ViewBag.pageSize;
+    }
+
+    <div class="row">
+        <div class="col-sm-10">
+            @if (TempData["Message"] != null)
+            {
+                <div class="alert alert-warning">@TempData["Message"]</div>
+            }
+            <nav aria-label="...">
+                <ul class="pagination pagination-sm">
+                    <li class="page-item @(pageNum==1?"disabled":"")">
+                        <a class="page-link" href="/Home/Index?pageNum=@(pageNum-1)&pageSize=@pageSize" tabindex="-1">Previous</a>
+                    </li>
+                    @for (int i = 1; i < pageCount; i++)
+                    {
+                        <li class="page-item @(pageNum == i ? "active" : "")">
+                            <a class="page-link" href="/Home/Index?pageNum=@i&pageSize=@pageSize">
+                                @i
+                            </a>
+                        </li>
+                    }
+                    <li class="page-item @(pageNum+1==pageCount?"disabled":"")">
+                        <a class="page-link" href="/Home/Index?pageNum=@(pageNum+1)&pageSize=@pageSize">Next</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+        <div class="col-sm-2">
+            <nav aria-label="...">
+                <ul class="pagination pagination-sm">
+                    <li class="page-item @(pageSize==15?"disabled":"")"><a class="page-link" href="/Home/Index?pageNum=@pageNum&pageSize=15">15</a></li>
+                    <li class="page-item @(pageSize==30?"disabled":"")"><a class="page-link" href="/Home/Index?pageNum=@pageNum&pageSize=30">30</a></li>
+                    <li class="page-item @(pageSize==50?"disabled":"")"><a class="page-link" href="/Home/Index?pageNum=@pageNum&pageSize=50">50</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</div>

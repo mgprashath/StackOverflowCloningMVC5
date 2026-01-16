@@ -1,0 +1,46 @@
+﻿@model StackOverflow.ApplicationLayer.ViewModels.UserViewModel
+@{
+    ViewBag.Title = "Change Profile";
+}
+
+<div class="row">
+    <div class="col-sm-12">
+        <br />
+        <h3>Edit Profile</h3>
+        <div class="text-danger">@ViewBag.RegisterMessage</div>
+        @using (Html.BeginForm("ChangeProfile", "Account", FormMethod.Post, new { @class = "validate" }))
+        {
+            @Html.AntiForgeryToken()
+            @Html.HiddenFor(u=>u.UserID)
+            <div class="row">
+                <div class="form-group col-sm-6">
+                    @Html.LabelFor(x => x.Email)
+                    @Html.TextBoxFor(x => x.Email, new { @class = "form-control", disabled = "disabled" })
+                    @Html.ValidationMessageFor(x => x.Email, "", new { @class = "text-danger" })
+                </div>
+
+            </div>
+            <div class="row">
+                <div class="form-group col-sm-6">
+                    @Html.LabelFor(x => x.Name)
+                    @Html.TextBoxFor(x => x.Name, new { @class = "form-control", @required = "required", @pattern = "^[A-Za-z ]+$" })
+                    @Html.ValidationMessageFor(x => x.Name, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="row">
+                <div class="form-group col-sm-6">
+                    @Html.LabelFor(x => x.Mobile)
+                    @Html.TextBoxFor(x => x.Mobile, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(x => x.Mobile, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <br />
+            <div class="row">
+                <div class="form-group col-sm-6">
+                    <input type="submit" class="btn btn-primary" value="Save" />
+                    @Html.ActionLink("Cancel", "Index", "Home", null, new { @class = "btn btn-primary" })
+                </div>
+            </div>
+        }
+    </div>
+</div>

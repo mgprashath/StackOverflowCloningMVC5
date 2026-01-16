@@ -1,0 +1,15 @@
+D:\PrashathProj\StackOverflow\Stackoverflow.Repositories\obj\Debug\Stackoverflow.DataLayer.csproj.AssemblyReference.cache
+D:\PrashathProj\StackOverflow\Stackoverflow.Repositories\obj\Debug\Stackoverflow.DataLayer.csproj.CoreCompileInputs.cache
+D:\PrashathProj\StackOverflow\Stackoverflow.Repositories\bin\Debug\Stackoverflow.Repositories.dll.config
+D:\PrashathProj\StackOverflow\Stackoverflow.Repositories\bin\Debug\Stackoverflow.Repositories.dll
+D:\PrashathProj\StackOverflow\Stackoverflow.Repositories\bin\Debug\Stackoverflow.Repositories.pdb
+D:\PrashathProj\StackOverflow\Stackoverflow.Repositories\bin\Debug\EntityFramework.dll
+D:\PrashathProj\StackOverflow\Stackoverflow.Repositories\bin\Debug\EntityFramework.SqlServer.dll
+D:\PrashathProj\StackOverflow\Stackoverflow.Repositories\bin\Debug\Stackoverflow.Domain.dll
+D:\PrashathProj\StackOverflow\Stackoverflow.Repositories\bin\Debug\Stackoverflow.Domain.pdb
+D:\PrashathProj\StackOverflow\Stackoverflow.Repositories\bin\Debug\Stackoverflow.Domain.dll.config
+D:\PrashathProj\StackOverflow\Stackoverflow.Repositories\bin\Debug\EntityFramework.xml
+D:\PrashathProj\StackOverflow\Stackoverflow.Repositories\bin\Debug\EntityFramework.SqlServer.xml
+D:\PrashathProj\StackOverflow\Stackoverflow.Repositories\obj\Debug\Stackove.688AA570.Up2Date
+D:\PrashathProj\StackOverflow\Stackoverflow.Repositories\obj\Debug\Stackoverflow.Repositories.dll
+D:\PrashathProj\StackOverflow\Stackoverflow.Repositories\obj\Debug\Stackoverflow.Repositories.pdb

@@ -1,0 +1,74 @@
+﻿@model StackOverflow.ApplicationLayer.ViewModels.AnswerViewModel
+@{
+    ViewBag.Title = "Edit your answer";
+}
+<br />
+<div class="row mb-3">
+    <div class="col-12">
+        <h4 class="fw-bold">Question:</h4>
+        <h4 class="fw-semibold"> @Model.QuestionName</h4>
+        <div class="text-muted small">
+
+            asked on @Model.QuestionDateAndTime.ToString("dd MMM yyyy hh:mm tt")
+            @if (Session["CurrentUserID"]?.ToString() == Model.QUserId.ToString())
+            {
+                <span class="fw-semibold">By You </span>
+            }
+            else
+            {
+                <span class="fw-semibold">by @Model.QUser</span>
+            }
+        </div>
+    </div>
+</div>
+
+<br />
+<div class="row mb-4">
+    <div class="col-md-10 col-sm-9">
+        <label class="form-label fw-semibold">Question description</label>
+        <div class="question-box mb-3">
+            @Html.Raw(Model.QuestionDescription.Replace("\n", "<br />"))
+        </div>
+
+        <span class="badge rounded-pill bg-secondary">
+            @Model.CategoryName
+        </span>
+        <span class="fw-semibold">&nbsp;&nbsp;&nbsp;&nbsp; Answered By You </span>
+        @if (Model.AnswerDateAndTime != null)
+        {
+            @: &nbsp;answered on @Model.AnswerDateAndTime.ToString("dd MMM yyyy hh:mm tt")
+        }
+    </div>
+</div>
+@if (Session["CurrentUserID"] != null)
+{
+    <hr class="my-4" />
+
+    <h4 class="mb-3">Your Answer</h4>
+    using (Html.BeginForm("UpdateAnswer", "Question", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(model => model.QuestionID)
+        @Html.HiddenFor(model => model.AnswerID)
+        @Html.HiddenFor(model => model.QuestionName)
+        @Html.HiddenFor(model => model.QuestionDescription)
+        @Html.HiddenFor(model => model.QuestionDateAndTime)
+
+        <div class="form-group">
+            @Html.TextArea("AnswerText", null, new
+           {
+               @class = "form-control",
+               rows = "8",
+               placeholder = "Enter your answer here..."
+           })
+        </div>
+        <div class="mt-4">
+            <button type="submit" class="btn btn-primary">Save Your Answer</button>
+
+            <a href="@Url.Action("Index", "Home")" class="btn btn-outline">
+                &laquo; Back to questions
+            </a>
+        </div>
+    }
+}
+<br />

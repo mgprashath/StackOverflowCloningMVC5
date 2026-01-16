@@ -1,0 +1,7 @@
+D:\PrashathProj\StackOverflow\Stackoverflow.Domain\obj\Debug\Stackoverflow.Domain.csproj.AssemblyReference.cache
+D:\PrashathProj\StackOverflow\Stackoverflow.Domain\obj\Debug\Stackoverflow.Domain.csproj.CoreCompileInputs.cache
+D:\PrashathProj\StackOverflow\Stackoverflow.Domain\bin\Debug\Stackoverflow.Domain.dll.config
+D:\PrashathProj\StackOverflow\Stackoverflow.Domain\bin\Debug\Stackoverflow.Domain.dll
+D:\PrashathProj\StackOverflow\Stackoverflow.Domain\bin\Debug\Stackoverflow.Domain.pdb
+D:\PrashathProj\StackOverflow\Stackoverflow.Domain\obj\Debug\Stackoverflow.Domain.dll
+D:\PrashathProj\StackOverflow\Stackoverflow.Domain\obj\Debug\Stackoverflow.Domain.pdb

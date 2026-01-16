@@ -1,0 +1,112 @@
+﻿.navbar {
+    background-color: #046475;
+    padding-left: 20px;
+    padding-right: 35px;
+}
+.navbar-brand {
+    padding-left: 15px;
+}
+.form-inline{
+    padding-right: 15px;
+}
+#active {
+    color: yellow !important;
+}
+.navbar a:link, .navbar a:visited{
+    color:white !important;
+}
+.navbar a:hover{
+    color: #Odedd1 !important;
+    text-decoration:underline;
+}
+
+.dropdown-menu a:hover{
+    color:black !important;
+}
+
+.hidden{
+    display:none;
+}
+
+.question-item {
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+.container-narrow {
+    max-width: 850px; /* adjust to your taste */
+    margin: 0 auto; /* centers it */
+}
+
+body {
+    padding-top: 60px; /* adjust height to your navbar */
+}
+.dropdown-menu-nav {
+    background-color: #046475;
+}
+
+.form-control {
+    border-color: #8a8a8a !important; /* darker grey */
+}
+
+.question-box {
+    width: 100%;
+    min-height: 180px;
+    padding: 15px;
+    background: #f8f9fa; /* light gray */
+    border: 1px solid #d0d7de; /* light border */
+    border-radius: 6px;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #333;
+    white-space: pre-wrap;
+}
+
+#AnswerText {
+    width: 100% !important;
+    max-width: 100% !important;
+    resize: both; /* allow horizontal resize if you want */
+}
+
+#QuestionDescription {
+    width: 100% !important;
+    max-width: 100% !important;
+    resize: both; /* allow horizontal resize if you want */
+}
+
+#QuestionName {
+    width: 100% !important;
+    max-width: 100% !important;
+    resize: both; /* allow horizontal resize if you want */
+}
+
+.answer-container {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px; /* space between vote box and text */
+    padding: 10px 0;
+}
+
+.vote-box {
+    width: 40px;
+    text-align: center;
+    color: #6c757d;
+}
+
+    .vote-box i {
+        cursor: pointer;
+        font-size: 28px;
+        color: #6c757d;
+    }
+
+        .vote-box i:hover {
+            color: #0d6efd;
+        }
+
+.answer-text {
+    flex: 1;
+}
+
+    .answer-text p {
+        margin-bottom: 6px !important;
+    }
+

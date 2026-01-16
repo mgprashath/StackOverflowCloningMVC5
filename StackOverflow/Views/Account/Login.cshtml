@@ -1,0 +1,37 @@
+﻿@model StackOverflow.ApplicationLayer.ViewModels.LoginViewModel
+@{
+    ViewBag.Title = "Login";
+}
+
+<div class="row">
+    <div class="col-sm-12">
+        <br />
+        <h3>Login</h3>
+        <div class="text-danger">@ViewBag.LoginMessage</div>
+        @using (Html.BeginForm("Login", "Account", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+            <div class="row">
+                <div class="form-group col-sm-6">
+                    @Html.LabelFor(x=>x.Email)
+                    @Html.TextBoxFor(x=>x.Email, new { @class ="form-control"})
+                    @Html.ValidationMessageFor(x=>x.Email, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="row">
+                <div class="form-group col-sm-6">
+                    @Html.LabelFor(x => x.Password)
+                    @Html.PasswordFor(x => x.Password, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(x => x.Password, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <br />
+            <div class="row">
+                <div class="form-group col-sm-6">
+                    <input type="submit" class="btn btn-primary" value="Login" />
+                    @Html.ActionLink("Cancel","Index","Home",null, new {@class="btn btn-primary"})
+                </div>
+            </div>
+        }
+    </div>
+</div>
